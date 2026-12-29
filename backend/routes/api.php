@@ -33,8 +33,13 @@ Route::prefix('v1')->group(function () {
         Route::get('/orders/{order}', [OrderController::class, 'show']);
         Route::post('/orders/{order}/pay-demo', [OrderController::class, 'payDemo']);
 
+        Route::get('/delivery/me', [DeliveryController::class, 'me']);
+        Route::patch('/delivery/availability', [DeliveryController::class, 'updateAvailability']);
         Route::get('/delivery/orders', [DeliveryController::class, 'orders']);
+        Route::get('/delivery/orders/{order}', [DeliveryController::class, 'show']);
         Route::patch('/delivery/orders/{order}/status', [DeliveryController::class, 'updateStatus']);
+        Route::post('/delivery/orders/{order}/cash-collected', [DeliveryController::class, 'cashCollected']);
+        Route::get('/delivery/history', [DeliveryController::class, 'history']);
 
         Route::get('/owner/orders', [OwnerOrderController::class, 'index']);
     });

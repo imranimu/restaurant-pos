@@ -52,9 +52,36 @@ Authenticated routes need `Authorization: Bearer <token>` (Sanctum).
 
 ## Delivery man (auth, role delivery_man)
 
-- `GET /delivery/orders` — orders assigned to me (active first)
-- `PATCH /delivery/orders/{id}/status` `{status: picked_up|on_its_way|delivered}`
-  — only for orders assigned to me; updates assignment + order status.
+All endpoints below require role `delivery_man` with a delivery profile;
+order endpoints only work for orders assigned to the signed-in rider.
+
+- `GET /delivery/me` — rider profile: user, delivery profile
+  (`vehicle`, `is_available`, `status`) and restaurant
+- `PATCH /delivery/availability` `{is_available: true|false}` — online/offline
+  toggle; returns the same payload as `/delivery/me`
+- `GET /delivery/orders` — my **active** assignments (assigned / picked_up /
+  on_its_way), newest first, paginated; each nested order includes
+  `cash_to_collect` (order total for unpaid cash-on-delivery, else 0)
+- `GET /delivery/orders/{id}` — detail for an order assigned to me (active or
+  delivered): `{assignment, order}` with items + options/set-meal choices,
+  restaurant pickup info, customer name/phone/address/postcode/notes, totals,
+  payment method/status and `cash_to_collect`
+- `PATCH /delivery/orders/{id}/status`
+  `{status: picked_up|on_its_way|delivered, cash_collected?: bool}`
+  — updates assignment + order status. With `cash_collected: true` on a
+  cash-on-delivery order, cash collection is recorded in the same call
+  (see below).
+- `POST /delivery/orders/{id}/cash-collected` — mark cash collected for a
+  COD order assigned to me. Sets `orders.cash_collected_at`, marks the order
+  `payment_status: paid` and records a cash payment row. Returns the order
+  detail payload. 422 for card orders.
+- `GET /delivery/history?date=YYYY-MM-DD` — date-wise completed deliveries.
+  **Defaults to today** when `date` is omitted. Response:
+  `{summary: {date, deliveries, cash_collected, delivery_fees, active},
+  assignments: [...]}`. `cash_collected` sums COD order totals whose
+  `cash_collected_at` falls on that date. `delivery_fees` is the delivery
+  fee charged on those orders — it is **not** a rider wage/earning rule;
+  add a rider-pay rule explicitly before presenting it as earnings.
 
 ## Owner / admin (auth, role super_admin|owner|manager)
 

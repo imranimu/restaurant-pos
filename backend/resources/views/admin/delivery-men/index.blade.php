@@ -12,7 +12,7 @@
                 <td>{{ $man->user->phone }}<div class="muted">{{ $man->user->email }}</div></td>
                 <td>{{ $man->restaurant->name }}</td>
                 <td>{{ $man->vehicle }}</td>
-                <td>{{ $man->is_available ? 'Yes' : 'No' }}</td>
+                <td><span class="badge">{{ $man->is_available ? 'Online' : 'Offline' }}</span></td>
                 <td><span class="badge">{{ $man->status }}</span></td>
             </tr>
         @empty

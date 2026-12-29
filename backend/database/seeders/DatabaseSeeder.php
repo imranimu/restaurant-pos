@@ -309,6 +309,8 @@ class DatabaseSeeder extends Seeder
             'postcode' => $type === 'delivery' ? 'E1 2BB' : null,
             'placed_at' => $placedAt,
             'delivered_at' => $status === 'delivered' ? $placedAt->copy()->addMinutes(45) : null,
+            'cash_collected_at' => $status === 'delivered' && $method === 'cash'
+                ? $placedAt->copy()->addMinutes(45) : null,
         ]);
 
         foreach ($picked as [$item, $qty]) {

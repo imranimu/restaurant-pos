@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "Shahi Handi Rider",
+    "slug": "shahi-handi-delivery",
+    "version": "1.0.0",
+    "scheme": "shahihandi-rider",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.shahihandi.delivery",
+      "infoPlist": {
+        "NSAppTransportSecurity": {
+          "NSAllowsLocalNetworking": true
+        }
+      }
+    },
+    "android": {
+      "package": "com.shahihandi.delivery",
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ],
+    "extra": {
+      "apiBaseUrl": "http://127.0.0.1:8000/api/v1",
+      "restaurantSlug": "shahi-handi"
+    }
+  }
+}

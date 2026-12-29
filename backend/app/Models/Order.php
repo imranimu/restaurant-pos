@@ -6,11 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Order extends Model
 {
-    protected $fillable = ['restaurant_id','customer_id','delivery_man_id','order_number','type','status','payment_method','payment_status','subtotal','discount','delivery_fee','total','offer_code','customer_name','customer_phone','customer_email','address','postcode','notes','placed_at','delivered_at'];
+    protected $fillable = ['restaurant_id','customer_id','delivery_man_id','order_number','type','status','payment_method','payment_status','subtotal','discount','delivery_fee','total','offer_code','customer_name','customer_phone','customer_email','address','postcode','notes','placed_at','delivered_at','cash_collected_at'];
 
     protected function casts(): array
     {
-        return ['subtotal'=>'decimal:2','discount'=>'decimal:2','delivery_fee'=>'decimal:2','total'=>'decimal:2','placed_at'=>'datetime','delivered_at'=>'datetime'];
+        return ['subtotal'=>'decimal:2','discount'=>'decimal:2','delivery_fee'=>'decimal:2','total'=>'decimal:2','placed_at'=>'datetime','delivered_at'=>'datetime','cash_collected_at'=>'datetime'];
     }
 
     public function restaurant()
@@ -46,6 +46,14 @@ class Order extends Model
     public function assignments()
     {
         return $this->hasMany(DeliveryAssignment::class);
+    }
+
+    /** Cash the rider still has to collect at the door (0 when card/paid). */
+    public function cashToCollect(): float
+    {
+        return $this->payment_method === 'cash' && ! $this->cash_collected_at
+            ? (float) $this->total
+            : 0.0;
     }
 
     public const STATUSES = ['new','accepted','preparing','sealed','on_its_way','delivered','cancelled'];

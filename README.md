@@ -13,11 +13,11 @@ owner order history that always opens on the current date.
 |---|---|---|
 | `backend/` | Laravel 12 + MySQL + Sanctum API and Blade Admin Panel | Phase 1 (done) |
 | `web/` | Customer website — Next.js Menu Book experience | Phase 2 (done) |
-| `apps/customer/` | Expo SDK 58 customer app | **Phase 3 (this delivery)** |
-| `apps/delivery/` | Expo delivery man app | Phase 4 |
+| `apps/customer/` | Expo SDK 58 customer app | Phase 3 (done) |
+| `apps/delivery/` | Expo SDK 58 delivery man app | **Phase 4 (done)** |
 | `docs/` | Architecture, API contract, setup guide | — |
 
-## Quick start (Phase 1 backend + Phase 2 web + Phase 3 app)
+## Quick start (all phases: backend + web + customer app + delivery app)
 
 ```bash
 git clone https://github.com/imranimu/restaurant-pos.git
@@ -66,6 +66,20 @@ Scan the QR code with Expo Go, then in the app open
 e.g. `http://192.168.1.10:8000/api/v1` (Test connection → Save server).
 Details: [apps/customer/README.md](apps/customer/README.md).
 
+Then the delivery man app (Expo Go SDK 58, same Wi-Fi, backend still
+running with `--host=0.0.0.0`):
+
+```bash
+cd apps/delivery
+npm install
+npx expo start
+```
+
+Sign in with the demo delivery man above, set the LAN server address in
+**Profile → Server Settings**, switch **Online**, then assign an order to
+the rider from the admin panel — it appears on the rider's Today tab.
+Details: [apps/delivery/README.md](apps/delivery/README.md).
+
 Full steps and test checklist: [docs/setup.md](docs/setup.md).
 API contract: [docs/api.md](docs/api.md).
 Architecture and schema: [docs/architecture.md](docs/architecture.md).
@@ -74,6 +88,6 @@ Architecture and schema: [docs/architecture.md](docs/architecture.md).
 
 - Currency is GBP (£). All totals are calculated **server-side**; client
   totals are never trusted.
-- Card payments are a **demo** in Phases 1–3. Only card brand + last 4 digits
+- Card payments are a **demo** in Phases 1–4. Only card brand + last 4 digits
   are recorded. Full card numbers and CVCs are never stored anywhere.
   Real Stripe integration is a later phase.

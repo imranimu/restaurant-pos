@@ -49,8 +49,10 @@ php artisan serve
    - `POST /auth/login` with `customer@shahihandi.test` / `password`
    - `POST /orders` with the bearer token (see docs/api.md example)
    - `POST /orders/{id}/pay-demo` `{"brand":"Visa","last4":"4242"}`
-   - Login as `delivery@shahihandi.test`, `GET /delivery/orders`,
-     then `PATCH /delivery/orders/{id}/status` `{"status":"delivered"}`
+   - Login as `delivery@shahihandi.test`, `GET /delivery/me`,
+     `GET /delivery/orders`, then
+     `PATCH /delivery/orders/{id}/status` `{"status":"delivered"}`;
+     `GET /delivery/history` (no date = today + summary)
    - Login as admin, `GET /owner/orders` (no date = today + summary)
 3. Tests: `php artisan test`
    (uses in-memory SQLite via phpunit.xml; MySQL is the runtime database)

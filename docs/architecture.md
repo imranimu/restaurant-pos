@@ -45,6 +45,9 @@ payments, delivery_assignments
    Router + TypeScript, plain CSS) — Menu Book experience from the
    prototype wired to the real API, guest cart, checkout auth, secure demo
    card payment, sealed confirmation, My Orders tracking.
-3. Phase 3: Expo customer app.
-4. Phase 4: Expo delivery man app.
+3. **Phase 3 (done):** Expo SDK 58 customer app in `apps/customer/`.
+4. **Phase 4 (done):** Expo SDK 58 delivery man app in `apps/delivery/`,
+   with additive delivery API endpoints (rider profile/availability,
+   assigned-order detail, cash-on-delivery collection recorded on
+   `orders.cash_collected_at`, date-wise rider history + day summary).
 5. Later: Stripe payments, push notifications, live tracking, printing.
