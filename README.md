@@ -11,13 +11,13 @@ owner order history that always opens on the current date.
 
 | Folder | What | Phase |
 |---|---|---|
-| `backend/` | Laravel 12 + MySQL + Sanctum API and Blade Admin Panel | **Phase 1 (this delivery)** |
-| `web/` | Customer website (Menu Book experience) | Phase 2 |
+| `backend/` | Laravel 12 + MySQL + Sanctum API and Blade Admin Panel | Phase 1 (done) |
+| `web/` | Customer website — Next.js Menu Book experience | **Phase 2 (this delivery)** |
 | `apps/customer/` | Expo customer app | Phase 3 |
 | `apps/delivery/` | Expo delivery man app | Phase 4 |
 | `docs/` | Architecture, API contract, setup guide | — |
 
-## Quick start (Phase 1)
+## Quick start (Phase 1 backend + Phase 2 web)
 
 ```bash
 git clone https://github.com/imranimu/restaurant-pos.git
@@ -36,6 +36,20 @@ php artisan serve
 - Demo customer: `customer@shahihandi.test` / `password`
 - API base: `http://127.0.0.1:8000/api/v1`
 
+With the backend running, start the customer website in a second terminal:
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+- Customer website: http://localhost:3000 (Menu Book ordering; sign in with
+  the demo customer above, or register a new account at checkout)
+- Web config: `web/.env.example` (`NEXT_PUBLIC_API_BASE_URL`,
+  `NEXT_PUBLIC_RESTAURANT_SLUG`). Backend CORS already allows
+  `localhost:3000`.
+
 Full steps and test checklist: [docs/setup.md](docs/setup.md).
 API contract: [docs/api.md](docs/api.md).
 Architecture and schema: [docs/architecture.md](docs/architecture.md).
@@ -44,6 +58,6 @@ Architecture and schema: [docs/architecture.md](docs/architecture.md).
 
 - Currency is GBP (£). All totals are calculated **server-side**; client
   totals are never trusted.
-- Card payments are a **demo** in Phase 1. Only card brand + last 4 digits
+- Card payments are a **demo** in Phases 1–2. Only card brand + last 4 digits
   are recorded. Full card numbers and CVCs are never stored anywhere.
   Real Stripe integration is a later phase.

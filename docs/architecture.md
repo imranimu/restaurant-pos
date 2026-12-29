@@ -41,7 +41,10 @@ payments, delivery_assignments
 
 1. **Phase 1 (done here):** MySQL schema, Laravel/Sanctum API, Blade admin
    panel, demo seed data, feature tests.
-2. Phase 2: customer web frontend (Menu Book experience from the prototype).
+2. **Phase 2 (done here):** customer web frontend in `web/` (Next.js App
+   Router + TypeScript, plain CSS) — Menu Book experience from the
+   prototype wired to the real API, guest cart, checkout auth, secure demo
+   card payment, sealed confirmation, My Orders tracking.
 3. Phase 3: Expo customer app.
 4. Phase 4: Expo delivery man app.
 5. Later: Stripe payments, push notifications, live tracking, printing.
