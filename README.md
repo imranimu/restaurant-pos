@@ -12,12 +12,12 @@ owner order history that always opens on the current date.
 | Folder | What | Phase |
 |---|---|---|
 | `backend/` | Laravel 12 + MySQL + Sanctum API and Blade Admin Panel | Phase 1 (done) |
-| `web/` | Customer website — Next.js Menu Book experience | **Phase 2 (this delivery)** |
-| `apps/customer/` | Expo customer app | Phase 3 |
+| `web/` | Customer website — Next.js Menu Book experience | Phase 2 (done) |
+| `apps/customer/` | Expo SDK 58 customer app | **Phase 3 (this delivery)** |
 | `apps/delivery/` | Expo delivery man app | Phase 4 |
 | `docs/` | Architecture, API contract, setup guide | — |
 
-## Quick start (Phase 1 backend + Phase 2 web)
+## Quick start (Phase 1 backend + Phase 2 web + Phase 3 app)
 
 ```bash
 git clone https://github.com/imranimu/restaurant-pos.git
@@ -50,6 +50,22 @@ npm run dev
   `NEXT_PUBLIC_RESTAURANT_SLUG`). Backend CORS already allows
   `localhost:3000`.
 
+Then the customer app (Expo Go SDK 58, phone on the same Wi-Fi):
+
+```bash
+# backend must listen on the LAN for a physical phone:
+cd backend && php artisan serve --host=0.0.0.0 --port=8000
+# second terminal:
+cd apps/customer
+npm install
+npx expo start
+```
+
+Scan the QR code with Expo Go, then in the app open
+**Profile → Server Settings** and set your computer's LAN address,
+e.g. `http://192.168.1.10:8000/api/v1` (Test connection → Save server).
+Details: [apps/customer/README.md](apps/customer/README.md).
+
 Full steps and test checklist: [docs/setup.md](docs/setup.md).
 API contract: [docs/api.md](docs/api.md).
 Architecture and schema: [docs/architecture.md](docs/architecture.md).
@@ -58,6 +74,6 @@ Architecture and schema: [docs/architecture.md](docs/architecture.md).
 
 - Currency is GBP (£). All totals are calculated **server-side**; client
   totals are never trusted.
-- Card payments are a **demo** in Phases 1–2. Only card brand + last 4 digits
+- Card payments are a **demo** in Phases 1–3. Only card brand + last 4 digits
   are recorded. Full card numbers and CVCs are never stored anywhere.
   Real Stripe integration is a later phase.

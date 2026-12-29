@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Shahi Handi",
+    "slug": "shahi-handi-customer",
+    "version": "1.0.0",
+    "scheme": "shahihandi",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.shahihandi.customer",
+      "infoPlist": {
+        "NSAppTransportSecurity": { "NSAllowsLocalNetworking": true }
+      }
+    },
+    "android": {
+      "package": "com.shahihandi.customer",
+      "predictiveBackGestureEnabled": false
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      ["expo-build-properties", { "android": { "usesCleartextTraffic": true } }]
+    ],
+    "extra": {
+      "apiBaseUrl": "http://127.0.0.1:8000/api/v1",
+      "restaurantSlug": "shahi-handi"
+    }
+  }
+}
